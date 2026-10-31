@@ -41,12 +41,30 @@ shopt -s dotglob
 
 for pkg in */; do
   pkg="${pkg%/}"
-  if [[ "$ACTION" == "stow" ]]; then
-    echo ">> Stoweando $pkg..."
-    stow --restow --dir="$STOW_DIR" --target="$TARGET" "$pkg"
+
+  if [[ "$pkg" == ".config" ]]; then
+    # Cada app dentro de .config se stowea con target $TARGET/.config/
+    # para que los symlinks queden en ~/.config/<app> y no en ~/
+    mkdir -p "$TARGET/.config"
+    for app in .config/*/; do
+      app="${app%/}"
+      appname="${app##*/}"
+      if [[ "$ACTION" == "stow" ]]; then
+        echo ">> Stoweando .config/$appname..."
+        stow --restow --dir="$STOW_DIR/.config" --target="$TARGET/.config" "$appname"
+      else
+        echo ">> Desvinculando .config/$appname..."
+        stow --delete --dir="$STOW_DIR/.config" --target="$TARGET/.config" "$appname"
+      fi
+    done
   else
-    echo ">> Desvinculando $pkg..."
-    stow --delete --dir="$STOW_DIR" --target="$TARGET" "$pkg"
+    if [[ "$ACTION" == "stow" ]]; then
+      echo ">> Stoweando $pkg..."
+      stow --restow --dir="$STOW_DIR" --target="$TARGET" "$pkg"
+    else
+      echo ">> Desvinculando $pkg..."
+      stow --delete --dir="$STOW_DIR" --target="$TARGET" "$pkg"
+    fi
   fi
 done
 
