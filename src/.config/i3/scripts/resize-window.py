@@ -5,6 +5,12 @@ import sys
 import time
 import subprocess
 
+'''
+dependencias:
+wmctrl
+python-i3ipc
+xdotool
+'''
 
 def find_window_by_mark(conn, mark):
     pattern = f'^{re.escape(mark)}$'

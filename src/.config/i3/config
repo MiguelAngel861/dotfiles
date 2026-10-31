@@ -15,15 +15,18 @@ set $resize_mark __resize_target
 # --- System Process
 
 exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id dunst
+exec --no-startup-id xss-lock -n --transfer-sleep-lock -- betterlockscreen -l dimblur
+exec --no-startup-id xsettingsd
+exec_always --no-startup-id autotiling
+exec --no-startup-id numlockx on
 
 # --- Startup apps
 
-exec --no-startup-id nitrogen --restore
 exec_always --no-startup-id pkill picom; sleep 0.2; picom --no-use-damage
 exec_always --no-startup-id ~/.config/polybar/launch.sh
-exec_always --no-startup-id autotiling
-exec --no-startup-id flameshot
+exec --no-startup-id sh ~/.fehbg
+exec --no-startup-id flameshot &
 
 # Workspaces names
 set $ws1 "1"
@@ -42,39 +45,44 @@ tiling_drag modifier titlebar
 floating_modifier $mod
 
 # Windows Configuration
-for_window [class="^.*"] border pixel 4
+for_window [class="^.*"] border pixel 3
 
 gaps inner 12
 gaps outer 8
 
-
 # Centrar ventanas cuando pasan a modo floating
 
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_role="About"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_type="menu"] floating enable
+for_window [window_type="utility"] floating enable
+for_window [window_type="toolbar"] floating enable
+for_window [window_type="splash"] floating enable
+
+for_window [class="Lxrandr"] floating enable
+
+
 # General: Floating Windows Rules
-for_window [class="kitty" title="wiremix"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 80 $resize_mark"
-for_window [class="kitty" title="impala"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 80 $resize_mark"
-for_window [class="kitty" title="bluetui"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 80 $resize_mark"
+for_window [class="kitty" title="wiremix"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 35 50 $resize_mark"
+for_window [class="kitty" title="impala"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 42 70 $resize_mark"
+for_window [class="kitty" title="bluetui"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 37 80 $resize_mark"
 for_window [class="system-config-printer"] floating enable
 for_window [title="Extract"] floating enable, move position center
 for_window [class="mpv"] floating enable
+for_window [class="ElyPrismLauncher" title="Console window.*"] floating enable
 for_window [class="Nsxiv"] floating enable
-
+for_window [class="org.pwmt.zathura"] floating enable
 # PCSX2: Floating Windows Rules
-for_window [class="pcsx2-qt" title="PCSX2 Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2-qt" title="SCES.*"] floating  enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2-qt" title="SLES.*"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2-qt" title="SLUS.*"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2-qt" title="PCSX2 Controller Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 70 65 $resize_mark"
+for_window [class="pcsx2.*" title="PCSX2 Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
+for_window [class="pcsx2.*" title="SC.*"] floating  enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
+for_window [class="pcsx2.*" title="SL.*"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
+for_window [class="pcsx2.*" title="PCSX2 Controller Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 70 65 $resize_mark"
 
 # Steam: Floating Windows Rules
-for_window [class=".*steam.*" title="Steam Settings"] floating enable, move position center 
-for_window [class=".*steam.*" title="Friends List"] floating enable, move position center
-for_window [class=".*steam.*" title="Special Offers"] floating enable, move position center
-for_window [class=".*steam.*" title="Game Servers"] floating enable, move position center
-for_window [class=".*steam.*" title="Players"] floating enable, move position center
-for_window [class=".*steam.*" title="Add Non-Steam Game"] floating enable, move position center
-for_window [class=".*steam.*" title="System Report"] floating enable, move position center
-for_window [class=".*steam.*" title="Steam Runtime System Information"] floating enable, move position center
+for_window [class=".*steam.*"] floating enable, move position center
+for_window [class=".*steam.*" title="Steam"] floating disable
 
 # --------------------- #
 # ---- Keybindings ---- #
@@ -144,7 +152,7 @@ bindsym $mod+Up focus up
 
 # Windows Mode
 bindsym $mod+Shift+space floating toggle, move position center
-bindsym $mod+space focus mode_toggle 
+bindsym $mod+space focus mode_toggle
 bindsym $mod+f fullscreen toggle
 
 # kill focused windows
@@ -173,37 +181,44 @@ bindsym $mod+a focus parent
 bindsym $alt+o exec md.obsidian.Obsidian
 bindsym $alt+c exec code
 bindsym $alt+Return exec kitty
-bindsym $alt+z exec app.zen_browser.zen
+bindsym $alt+z exec ~/Applications/zen_browser_9b6138ca151113d136174566dc4def02.appimage
 bindsym $alt+e exec nemo
+bindsym $alt+s exec spotify
 
 # Apps Menu
 bindsym $alt+space exec "rofi -show drun -theme ~/.config/rofi/themes/warm-minimal.rasi"
+bindsym $mod+t exec ~/.config/i3/scripts/sync-gtk-theme
 #bindsym $alt+space exec "rofi -show drun"
 
 # ---------------- #
 # ---- Colors ---- #
 # ---------------- #
 
-# ==================== COLORES MINIMALISTAS ====================
+# ==================== EVERFOREST DARK HARD ====================
+# Paleta oficial: https://github.com/sainnhe/everforest/blob/master/palette.md
+# Guia de uso: palette.md en la raiz del repo
+# Mismos colores que rofi/themes/warm-minimal.rasi
 
-# ==================== ESQUEMA CÁLIDO MINIMALISTA ====================
+# — Fondos —
+set $bg       #272E33
+set $bg-alt   #2E383C
+set $bg-dim   #1E2326
 
-set $bg         #1f1a17     
-set $bg2        #2c2520     
-set $fg         #f5f0e8     
-set $accent     #ffbf00     
-set $accent2    #ffb347     
-set $urgent     #ff6b4a     
-set $inactive   #555555     
+# — Frentes —
+set $fg       #D3C6AA
+set $grey0    #7A8478
+set $grey1    #859289
+
+# — Acentos (mismos roles que rofi) —
+set $accent   #83C092
+set $urgent   #E67E80
+
+# Semantica: accent = foco · urgent = urgencia · texto sobre acento = $bg-dim
 
 # class                 border          background      text            indicator       child_border
-client.focused          $accent         $bg             $fg             $accent2        $accent
-client.focused_inactive $bg2            $bg2            $fg             $inactive       $bg2
-client.unfocused        $bg2            $bg2            #888888         $inactive       $bg2
-client.urgent           $urgent         $urgent         $fg             $urgent         $urgent
+client.focused          $accent         $bg             $fg             $accent         $accent
+client.focused_inactive $bg-alt         $bg-alt         $fg             $grey0          $bg-alt
+client.unfocused        $bg-alt         $bg-alt         $grey1          $grey0          $bg-alt
+client.urgent           $urgent         $urgent         $bg-dim         $urgent         $urgent
 client.placeholder      $bg             $bg             $fg             $bg             $bg
 client.background       $bg
-
-set $gray_dark     #777777
-
-

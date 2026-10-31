@@ -1,205 +1,179 @@
 /* =====================================================
    Power Menu Horizontal - Solo Iconos Grandes
-   Adaptado del estilo adi1090x para tu rice cálido-minimal
+   Everforest Dark Hard
+   Paleta: https://github.com/sainnhe/everforest/blob/master/palette.md
    ===================================================== */
 configuration {
-    show-icons:                 false;
+    show-icons: false;
 }
 
 * {
     font: "JetBrainsMono Nerd Font 10";
 
-    bg:          #1f1a17;
-    bg-alt:      #2c2520;
-    fg:          #f5f0e8;
-    primary:     #ffbf00;
-    accent:      #ffb347;
-    urgent:      #ff6b4a;
-    border-col:  #ffbf00;
+    /* — Paleta Everforest Dark Hard (oficial) — */
+    bg-dim:      #1E2326;   /* bg_dim */
+    bg:          #272E33;   /* bg0    */
+    bg-alt:      #2E383C;   /* bg1    */
+    fg:          #D3C6AA;   /* fg     */
+    accent:      #83C092;   /* aqua  - estructura: borde */
+    select:      #A7C080;   /* green - seleccion de menu (statusline1) */
+    urgent:      #E67E80;   /* red    */
 
     background-color: @bg;
     text-color:       @fg;
-    border-color:     @border-col;
+    border-color:     @accent;
 }
 
 window {
     transparency: "real";
-    cursor: "default";
-
-    enabled: true;
-    location: center;
-    anchor:   center;
-    fullscreen: false;
-
-    padding:  0px;
-    margin:   0px;
-    width:    1050px;
-    x-offset: 0px;
-    y-offset: 0px;
-
-    border:   2px solid;
-
-    border-color: @border-col;
+    cursor:       "default";
+    enabled:      true;
+    location:     center;
+    anchor:       center;
+    fullscreen:   false;
+    padding:      0px;
+    margin:       0px;
+    width:        1460px;
+    x-offset:     0px;
+    y-offset:     0px;
+    border:       2px solid;
+    border-color:     @accent;
     background-color: @bg;
-    
 }
 
 mainbox {
-    enabled: true;
-    children: [ inputbar, listview ];
-
-    padding: 30px;
-    spacing: 15px;
-    margin: 0px;
-    border: 0px solid;
+    enabled:   true;
+    children:  [ inputbar, listview ];
+    padding:   30px;
+    spacing:   15px;
+    margin:    0px;
+    border:    0px solid;
     border-radius: 0px;
-
-    border-color: @border-col;
+    border-color:     @accent;
     background-color: transparent;
 }
 
-/* Input Bar */
+/* ================= Input Bar ================= */
 inputbar {
-    enabled: true;
-    children: [ textbox-prompt-colon, prompt ];
-
-    spacing: 15px;
-    margin: 0px;
-    padding: 0px;
-    border: 0px;
+    enabled:   true;
+    children:  [ textbox-prompt-colon, prompt ];
+    spacing:   15px;
+    margin:    0px;
+    padding:   0px;
+    border:    0px;
     border-radius: 0px;
-
     background-color: transparent;
-    border-color:     @border-col;
-    text-color: @fg;
+    border-color:     @accent;
+    text-color:       @fg;
 }
 
 dummy { background-color: transparent; }
 
+/* Icono ⏻ → fondo red, texto bg_dim */
 textbox-prompt-colon {
-    enabled: true;
-    expand: false;
-
-    str: "⏻";
-
-    margin: 0px;
-    padding: 0px;
-    height: 58px;
-    width: 58px;
+    enabled:    true;
+    expand:     false;
+    str:        "⏻";
+    margin:     0px;
+    padding:    0px;
+    height:     58px;
+    width:      58px;
     border-radius: 0px;
-    border: 0px solid;
+    border:     0px solid;
     horizontal-align: 0.5;
     vertical-align:   0.5;
-
-    background-color: @urgent;
-    text-color: @bg;
-
+    background-color: @urgent;   /* red */
+    text-color:       @bg-dim;   /* bg_dim */
     text-align: center;
 }
+
+/* Prompt → fondo green, texto bg_dim */
 prompt {
-    enabled: true;
-
-    padding: 12px;
+    enabled:     true;
+    padding:     12px;
     border-radius: 0px;
-
-    background-color: @accent;
-    text-color: @bg;
+    background-color: @select;   /* green - statusline1 */
+    text-color:       @bg-dim;   /* bg_dim */
 }
- /* Message */
 
+/* ================= Message ================= */
 message {
-    enabled: true;
-
-    margin: 0px;
-    padding: 12px;
+    enabled:  true;
+    margin:   0px;
+    padding:  12px;
     border-radius: 0px;
-    border: 0px solid;
-
-    border-color: @border-col;
+    border:   0px solid;
+    border-color:     @accent;
     background-color: @bg-alt;
-    text-color: @fg;
+    text-color:       @fg;
 }
 
 textbox {
-    enabled: true;
-    blink: true;
-    markup: true;
-
-    vertical-align: 0.5;
+    enabled:   true;
+    blink:     true;
+    markup:    true;
+    vertical-align:   0.5;
     horizontal-align: 0.5;
-
     background-color: inherit;
-    text-color: inherit;
+    text-color:       inherit;
     placeholder-color: @fg;
 }
 
 error-message {
-    padding: 12px;
-    border: 0px solid;
+    padding:  12px;
+    border:   0px solid;
     border-radius: 0px;
-
-    border-color: @border-col;
+    border-color:     @accent;
     background-color: @bg;
-    text-color: @fg;
+    text-color:       @fg;
 }
- /* List View */
 
+/* ================= List View ================= */
 listview {
-    cursor: "default";
-    enabled: true;
-    cycle: true;
-    dynamic: true;
-    fixed-height: true;
-    fixed-columns: true;
-    scrollbar: false;
-    reverse: false;
-    layout: vertical;
-
-    columns:        5;
+    cursor:         "default";
+    enabled:        true;
+    cycle:          true;
+    dynamic:        true;
+    fixed-height:   true;
+    fixed-columns:  true;
+    scrollbar:      false;
+    reverse:        false;
+    layout:         vertical;
+    columns:        6;
     lines:          1;
-
     spacing:        15px;
     padding:        0px;
     margin:         0px;
     border:         0px solid;
     border-radius:  0px;
-
     background-color: transparent;
-    text-color: @fg;
+    text-color:       @fg;
 }
 
-/* Elements */
-
+/* ================= Elements ================= */
 element {
-    enabled: true;
-    cursor: pointer;
-
-    spacing:       0px;
-    margin:        0px;
-    padding:       40px 10px;
-    border:        0px solid;
+    enabled:  true;
+    cursor:   pointer;
+    spacing:  0px;
+    margin:   0px;
+    padding:  70px 10px;
+    border:   0px solid;
     border-radius: 0px;
-
-    text-color: @fg;
-    background-color: @bg-alt;
-
-
+    background-color: @bg-alt;   /* bg1 #2E383C */
+    text-color:       @fg;
 }
 
 element-text {
     font: "JetBrainsMono Nerd Font Bold 34";
-    cursor: inherit;
-
+    cursor:           inherit;
     horizontal-align: 0.5;
     vertical-align:   0.5;
-
     background-color: transparent;
-    text-color: inherit;
-
+    text-color:       inherit;
 }
 
+/* Seleccionado → green (statusline1) con texto bg_dim */
 element selected.normal {
-    background-color: @primary;
-    text-color: #1f1a17;
+    background-color: @select;   /* green */
+    text-color:       @bg-dim;   /* bg_dim */
 }
-

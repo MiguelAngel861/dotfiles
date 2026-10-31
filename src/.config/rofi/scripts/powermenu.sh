@@ -22,6 +22,7 @@ shutdown='⏻'
 reboot=''
 lock=''
 suspend=''
+hibernate=''
 logout=''
 yes=''
 no=''
@@ -56,7 +57,7 @@ confirm_exit() {
 
 # Pass variables to rofi dmenu
 run_rofi() {
-	echo -e "$lock\n$suspend\n$logout\n$reboot\n$shutdown" | rofi_cmd
+	echo -e "$lock\n$suspend\n$hibernate\n$logout\n$reboot\n$shutdown" | rofi_cmd
 }
 
 # Execute Command
@@ -69,6 +70,8 @@ run_cmd() {
 			systemctl reboot
 		elif [[ $1 == '--suspend' ]]; then
 			systemctl suspend
+		elif [[ $1 == '--hibernate' ]]; then
+			systemctl hibernate
 		elif [[ $1 == '--logout' ]]; then
 			i3-msg exit
 		fi
@@ -95,6 +98,9 @@ case ${chosen} in
         ;;
     $suspend)
 		run_cmd --suspend
+        ;;
+    $hibernate)
+		run_cmd --hibernate
         ;;
     $logout)
 		run_cmd --logout

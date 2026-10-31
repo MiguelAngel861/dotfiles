@@ -17,6 +17,28 @@ Aqui se encuentran almacenados mis archivos de configuracion de Linux
 </div>
 
 
+## Instalación
+
+Los dotfiles se administran con [GNU Stow](https://www.gnu.org/software/stow/). Cada carpeta dentro de `src/` es un paquete independiente: `.config` (agrupa `i3`, `kitty`, `picom`, `polybar` y `rofi` bajo `$HOME/.config/`) y `zsh`.
+
+### Requisitos
+- git
+- GNU Stow
+
+```bash
+sudo pacman -S stow    # Arch / derivados
+sudo apt install stow  # Debian / Ubuntu
+```
+
+### Uso
+```bash
+git clone https://github.com/damian/dotfiles.git
+cd dotfiles
+./install.sh              # crea los symlinks en $HOME
+./install.sh --remove     # elimina los symlinks
+TARGET=~/.test ./install.sh   # probar en otro directorio
+```
+
 ## Inspiraciones Tomadas
 ### Desktops
 - [r/unixporn // arya71 - [i3] Made some changes](https://www.reddit.com/r/unixporn/comments/1mjhqxp/i3_made_some_changes/) | [dotfiles](https://github.com/aryaio/i3wm-config/tree/main)
