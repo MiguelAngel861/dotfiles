@@ -15,7 +15,8 @@ dir="$HOME/.config/rofi/themes"
 theme='powermenu'
 
 # CMDs
-uptime="`uptime -p | sed -e 's/up //g'`"
+uptime=$(uptime -p)
+uptime="${uptime#up }"
 
 # Options
 shutdown='⏻'
@@ -31,8 +32,7 @@ no=''
 rofi_cmd() {
 	rofi -dmenu \
 		-p "Uptime: $uptime" \
-		-mesg "Uptime: $uptime" \
-		-theme ${dir}/${theme}.rasi
+		-theme "${dir}/${theme}.rasi"
 }
 
 # Confirmation CMD
@@ -47,7 +47,7 @@ confirm_cmd() {
     -dmenu \
     -p 'Confirmation' \
     -mesg 'Are you Sure?' \
-    -theme ${dir}/${theme}.rasi
+    -theme "${dir}/${theme}.rasi"
 }
 
 # Ask for confirmation
@@ -90,9 +90,9 @@ case ${chosen} in
 		run_cmd --reboot
         ;;
     $lock)
-		if [[ -x '/usr/bin/betterlockscreen' ]]; then
-			betterlockscreen -l
-		elif [[ -x '/usr/bin/i3lock' ]]; then
+		if command -v betterlockscreen >/dev/null 2>&1; then
+			betterlockscreen -l dimblur
+		elif command -v i3lock >/dev/null 2>&1; then
 			i3lock
 		fi
         ;;
