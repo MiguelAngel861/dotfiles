@@ -20,6 +20,7 @@ exec --no-startup-id xss-lock -n --transfer-sleep-lock -- betterlockscreen -l di
 exec --no-startup-id xsettingsd
 exec_always --no-startup-id autotiling
 exec --no-startup-id numlockx on
+exec_always --no-startup-id ~/.config/i3/scripts/sync-audio-leds.sh
 
 # --- Startup apps
 
@@ -101,7 +102,7 @@ bindsym XF86AudioMicMute exec --no-startup-id ~/.config/i3/scripts/micmute-toggl
 # Audio Configuration
 bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.config/i3/scripts/volume-control.sh up
 bindsym XF86AudioLowerVolume exec --no-startup-id ~/.config/i3/scripts/volume-control.sh down
-bindsym XF86AudioMute exec --no-startup-id ~/.config/i3/scripts/audiomute-toggle.sh toggle
+bindsym XF86AudioMute exec --no-startup-id ~/.config/i3/scripts/audiomute-toggle.sh
 
 
 # Brightness Configuration

@@ -9,8 +9,8 @@ STEP=2
 NOTIF_ID=9998
 LED="platform::mute"
 RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
-LOCK="$RUN_DIR/volume-control.lock"
-STAMP="$RUN_DIR/volume-control.stamp"
+LOCK="$RUN_DIR/volume-control-${UID}.lock"
+STAMP="$RUN_DIR/volume-control-${UID}.stamp"
 direction="$1"
 
 case "$direction" in
@@ -22,10 +22,9 @@ case "$direction" in
         ;;
 esac
 
-# ── Desmutear + LED solo si estaba muteado (0 forks si ya está activo) ─
+# ── Desmutear solo si el LED indica mute (0 forks si ya está activo) ─
 if [[ -r "/sys/class/leds/$LED/brightness" && $(< "/sys/class/leds/$LED/brightness") == 1 ]]; then
     wpctl set-mute "$SINK" 0 &
-    brightnessctl -d "$LED" set 0 -q &
 fi
 
 # ── Aplicar volumen en 1 paso con tope al 100% ────────────
@@ -41,10 +40,9 @@ printf '%s-%s\n' "$$" "${EPOCHREALTIME:-$RANDOM}" > "$STAMP"
         seen=$(< "$STAMP")
         vol_info=$(wpctl get-volume "$SINK" 9>&-)
 
-        # Autocorrige si se muteó desde wiremix sin encender el LED
+        # Respaldo si sync-audio-leds aún no actualizó el LED
         if [[ $vol_info == *MUTED* ]]; then
             wpctl set-mute "$SINK" 0 9>&- &
-            brightnessctl -d "$LED" set 0 -q 9>&- &
         fi
 
         if [[ $vol_info =~ ([0-9]+)\.([0-9]{2}) ]]; then
