@@ -1,7 +1,7 @@
 /* =====================================================
    Power Menu Horizontal - Solo Iconos Grandes
-   Everforest Dark Hard
-   Paleta: https://github.com/sainnhe/everforest/blob/master/palette.md
+   Tokyo Night (Night)
+   Paleta: https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua
    ===================================================== */
 configuration {
     show-icons: false;
@@ -10,14 +10,14 @@ configuration {
 * {
     font: "JetBrainsMono Nerd Font 10";
 
-    /* — Paleta Everforest Dark Hard (oficial) — */
-    bg-dim:      #1E2326;   /* bg_dim */
-    bg:          #272E33;   /* bg0    */
-    bg-alt:      #2E383C;   /* bg1    */
-    fg:          #D3C6AA;   /* fg     */
-    accent:      #83C092;   /* aqua  - estructura: borde */
-    select:      #A7C080;   /* green - seleccion de menu (statusline1) */
-    urgent:      #E67E80;   /* red    */
+    /* — Paleta Tokyo Night (Night, oficial) — */
+    bg-dim:      #15161e;   /* terminal black */
+    bg:          #1a1b26;   /* background     */
+    bg-alt:      #292e42;   /* line highlight */
+    fg:          #c0caf5;   /* foreground     */
+    accent:      #7aa2f7;   /* blue    - estructura: borde y prompt */
+    select:      #bb9af7;   /* magenta - seleccion de menu          */
+    urgent:      #f7768e;   /* red     - icono de apagado           */
 
     background-color: @bg;
     text-color:       @fg;
@@ -69,7 +69,7 @@ inputbar {
 
 dummy { background-color: transparent; }
 
-/* Icono ⏻ → fondo red, texto bg_dim */
+/* Icono ⏻ → fondo red, texto bg_dark */
 textbox-prompt-colon {
     enabled:    true;
     expand:     false;
@@ -82,18 +82,18 @@ textbox-prompt-colon {
     border:     0px solid;
     horizontal-align: 0.5;
     vertical-align:   0.5;
-    background-color: @urgent;   /* red */
-    text-color:       @bg-dim;   /* bg_dim */
+    background-color: @urgent;   /* red     */
+    text-color:       @bg-dim;   /* bg_dark */
     text-align: center;
 }
 
-/* Prompt → fondo green, texto bg_dim */
+/* Prompt → fondo blue, texto bg_dark */
 prompt {
     enabled:     true;
     padding:     12px;
     border-radius: 0px;
-    background-color: @select;   /* green - statusline1 */
-    text-color:       @bg-dim;   /* bg_dim */
+    background-color: @accent;   /* blue    */
+    text-color:       @bg-dim;   /* bg_dark */
 }
 
 /* ================= Message ================= */
@@ -159,7 +159,7 @@ element {
     padding:  70px 10px;
     border:   0px solid;
     border-radius: 0px;
-    background-color: @bg-alt;   /* bg1 #2E383C */
+    background-color: @bg-alt;   /* bg_highlight #292e42 */
     text-color:       @fg;
 }
 
@@ -172,8 +172,8 @@ element-text {
     text-color:       inherit;
 }
 
-/* Seleccionado → green (statusline1) con texto bg_dim */
+/* Seleccionado → magenta con texto bg_dark */
 element selected.normal {
-    background-color: @select;   /* green */
-    text-color:       @bg-dim;   /* bg_dim */
+    background-color: @select;   /* magenta */
+    text-color:       @bg-dim;   /* bg_dark */
 }

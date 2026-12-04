@@ -194,31 +194,31 @@ bindsym $mod+t exec ~/.config/i3/scripts/sync-gtk-theme
 # ---- Colors ---- #
 # ---------------- #
 
-# ==================== EVERFOREST DARK HARD ====================
-# Paleta oficial: https://github.com/sainnhe/everforest/blob/master/palette.md
-# Guia de uso: palette.md en la raiz del repo
-# Mismos colores que rofi/themes/warm-minimal.rasi
+# ==================== TOKYO NIGHT (NIGHT) ====================
+# Paleta oficial: https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua
+# Misma variante oscura (Night) que kitty/current-theme.conf
 
 # — Fondos —
-set $bg       #272E33
-set $bg-alt   #2E383C
-set $bg-dim   #1E2326
+set $bg       #1a1b26
+set $bg-alt   #292e42
+set $bg-dim   #15161e
 
 # — Frentes —
-set $fg       #D3C6AA
-set $grey0    #7A8478
-set $grey1    #859289
+set $fg       #c0caf5
+set $comment  #565f89
+set $fg-dim   #a9b1d6
 
-# — Acentos (mismos roles que rofi) —
-set $accent   #83C092
-set $urgent   #E67E80
+# — Acentos —
+set $accent   #7aa2f7
+set $urgent   #f7768e
 
+# Tokens: bg · bg_highlight · black · fg · comment · fg_dark · blue · red
 # Semantica: accent = foco · urgent = urgencia · texto sobre acento = $bg-dim
 
 # class                 border          background      text            indicator       child_border
 client.focused          $accent         $bg             $fg             $accent         $accent
-client.focused_inactive $bg-alt         $bg-alt         $fg             $grey0          $bg-alt
-client.unfocused        $bg-alt         $bg-alt         $grey1          $grey0          $bg-alt
+client.focused_inactive $bg-alt         $bg-alt         $fg             $comment        $bg-alt
+client.unfocused        $bg-alt         $bg-alt         $fg-dim         $comment        $bg-alt
 client.urgent           $urgent         $urgent         $bg-dim         $urgent         $urgent
 client.placeholder      $bg             $bg             $fg             $bg             $bg
 client.background       $bg
