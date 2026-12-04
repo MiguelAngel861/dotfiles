@@ -76,9 +76,7 @@ for_window [class="ElyPrismLauncher" title="Console window.*"] floating enable
 for_window [class="Nsxiv"] floating enable
 for_window [class="org.pwmt.zathura"] floating enable
 # PCSX2: Floating Windows Rules
-for_window [class="pcsx2.*" title="PCSX2 Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2.*" title="SC.*"] floating  enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
-for_window [class="pcsx2.*" title="SL.*"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
+for_window [class="pcsx2.*" title="(PCSX2 Settings|SC.*|SL.*)"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 50 70 $resize_mark"
 for_window [class="pcsx2.*" title="PCSX2 Controller Settings"] floating enable, mark --replace $resize_mark, exec --no-startup-id "$resize 70 65 $resize_mark"
 
 # Steam: Floating Windows Rules
