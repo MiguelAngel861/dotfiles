@@ -187,7 +187,6 @@ bindsym $alt+s exec spotify
 
 # Apps Menu
 bindsym $alt+space exec "rofi -show drun -theme ~/.config/rofi/themes/warm-minimal.rasi"
-bindsym $mod+t exec ~/.config/i3/scripts/sync-gtk-theme
 #bindsym $alt+space exec "rofi -show drun"
 
 # ---------------- #

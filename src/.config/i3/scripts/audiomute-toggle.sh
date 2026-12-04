@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-
-# ============================================================
-#   audiomute-toggle.sh — Tokyo Night (Night)
-# ============================================================
-
+# 
 SINK="@DEFAULT_AUDIO_SINK@"
 LED="platform::mute"
 NOTIF_ID=9998

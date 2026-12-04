@@ -1,34 +1,29 @@
 #!/usr/bin/env bash
 
-# ============================================================
-#   micmute-toggle.sh — Tokyo Night (Night)
-# ============================================================
-
+SOURCE="@DEFAULT_AUDIO_SOURCE@"
 LED="platform::micmute"
 NOTIF_ID=9996    # ID fijo distinto a volumen (9998) y brillo (9999)
 
-# ── Leer estado actual del LED (como fuente de verdad) ───────
-if [[ -r "/sys/class/leds/$LED/brightness" ]]; then
-    led_state=$(< "/sys/class/leds/$LED/brightness")
-else
-    led_state=$(brightnessctl -d "$LED" get)
-fi
+wpctl set-mute "$SOURCE" toggle
 
-if [ "$led_state" = "1" ]; then
-    mute=0
-    icon="󰍬"
-    label="Activo"
-else
-    mute=1
-    icon="󰍭"
-    label="Muteado"
-fi
+# ── Leer estado real + LED + notificación en background ───
+(
+    state=$(wpctl get-volume "$SOURCE")
 
-brightnessctl -d "$LED" set "$mute" -q &
-wpctl set-mute @DEFAULT_AUDIO_SOURCE@ "$mute"
-dunstify \
-    --appname="micmute" \
-    --replace="$NOTIF_ID" \
-    --urgency=low \
-    --timeout=1500 \
-    "$icon  Micrófono" "$label" &
+    if [[ $state == *MUTED* ]]; then
+        brightnessctl -d "$LED" set 1 -q &
+        icon="󰍭"
+        label="Muteado"
+    else
+        brightnessctl -d "$LED" set 0 -q &
+        icon="󰍬"
+        label="Activo"
+    fi
+
+    exec dunstify \
+        --appname="micmute" \
+        --replace="$NOTIF_ID" \
+        --urgency=low \
+        --timeout=1500 \
+        "$icon  Micrófono" "$label"
+) &

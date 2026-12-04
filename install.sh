@@ -14,18 +14,20 @@ Opciones:
   -t, --target    Directorio destino (por defecto: \$HOME)
   -h, --help      Muestra esta ayuda
 
-Paquetes disponibles: $(ls "$STOW_DIR" | tr '\n' ' ')
+Paquetes disponibles: $(ls -A "$STOW_DIR" | tr '\n' ' ')
 EOF
-  exit 0
+  exit "${1:-0}"
 }
 
 ACTION="stow"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -r|--remove) ACTION="unstow"; shift ;;
-    -t|--target) TARGET="$2"; shift 2 ;;
-    -h|--help) usage ;;
-    *) echo "Opción desconocida: $1" >&2; usage ;;
+    -t|--target)
+      [[ $# -ge 2 ]] || { echo "Error: $1 requiere un directorio." >&2; usage 1; }
+      TARGET="$2"; shift 2 ;;
+    -h|--help) usage 0 ;;
+    *) echo "Opción desconocida: $1" >&2; usage 1 ;;
   esac
 done
 
