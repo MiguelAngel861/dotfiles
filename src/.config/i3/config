@@ -193,24 +193,23 @@ bindsym $alt+space exec "rofi -show drun -theme ~/.config/rofi/themes/warm-minim
 # ---------------- #
 
 # ==================== TOKYO NIGHT (NIGHT) ====================
-# Paleta oficial: https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua
-# Misma variante oscura (Night) que kitty/current-theme.conf
+# Paleta: palette.css (Enkia Tokyo Night)
 
 # — Fondos —
 set $bg       #1a1b26
 set $bg-alt   #292e42
-set $bg-dim   #15161e
+set $bg-dim   #101014
 
 # — Frentes —
 set $fg       #c0caf5
-set $comment  #565f89
+set $comment  #545c7e
 set $fg-dim   #a9b1d6
 
 # — Acentos —
 set $accent   #7aa2f7
 set $urgent   #f7768e
 
-# Tokens: bg · bg_highlight · black · fg · comment · fg_dark · blue · red
+# Tokens (palette.css): --bg · --bg-elevated · --bg-void · --fg · --fg-disabled · --fg-alt · --accent · --urgent
 # Semantica: accent = foco · urgent = urgencia · texto sobre acento = $bg-dim
 
 # class                 border          background      text            indicator       child_border

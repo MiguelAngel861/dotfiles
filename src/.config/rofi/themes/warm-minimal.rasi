@@ -1,21 +1,21 @@
 /* =====================================================
    Rofi Minimal - Tokyo Night (Night)
-   Paleta: https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua
+   Paleta: palette.css (Enkia Tokyo Night)
    ===================================================== */
 
 * {
     font: "JetBrainsMono Nerd Font 14";
 
-    /* — Paleta Tokyo Night (Night, oficial) — */
-    bg-dim:      #15161e;   /* terminal black */
-    bg:          #1a1b26;   /* background     */
-    bg-alt:      #1f2335;   /* sidebar bg     */
-    bg2:         #292e42;   /* line highlight */
-    fg:          #c0caf5;   /* foreground     */
-    disabled:    #565f89;   /* comment        */
-    accent:      #7aa2f7;   /* blue    - estructura: borde y activo */
-    select:      #bb9af7;   /* magenta - seleccion de menu          */
-    urgent:      #f7768e;   /* red     - urgencia                   */
+    /* — Paleta Tokyo Night (palette.css) — */
+    bg-dim:      #101014;   /* --bg-void     */
+    bg:          #1a1b26;   /* --bg          */
+    bg-alt:      #1e202e;   /* --bg-hover    */
+    bg2:         #292e42;   /* --bg-elevated */
+    fg:          #c0caf5;   /* --fg          */
+    disabled:    #545c7e;   /* --fg-disabled */
+    accent:      #7aa2f7;   /* --accent - estructura: borde y activo */
+    select:      #bb9af7;   /* --select - seleccion de menu          */
+    urgent:      #f7768e;   /* --urgent - urgencia                   */
 
     background-color: @bg;
     text-color:       @fg;

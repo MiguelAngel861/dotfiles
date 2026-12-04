@@ -1,7 +1,6 @@
 /* =====================================================
    Power Menu Horizontal - Solo Iconos Grandes
-   Tokyo Night (Night)
-   Paleta: https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua
+   Tokyo Night (Night) — palette.css (Enkia)
    ===================================================== */
 configuration {
     show-icons: false;
@@ -10,14 +9,14 @@ configuration {
 * {
     font: "JetBrainsMono Nerd Font 10";
 
-    /* — Paleta Tokyo Night (Night, oficial) — */
-    bg-dim:      #15161e;   /* terminal black */
-    bg:          #1a1b26;   /* background     */
-    bg-alt:      #292e42;   /* line highlight */
-    fg:          #c0caf5;   /* foreground     */
-    accent:      #7aa2f7;   /* blue    - estructura: borde y prompt */
-    select:      #bb9af7;   /* magenta - seleccion de menu          */
-    urgent:      #f7768e;   /* red     - icono de apagado           */
+    /* — Paleta Tokyo Night (palette.css) — */
+    bg-dim:      #101014;   /* --bg-void     */
+    bg:          #1a1b26;   /* --bg          */
+    bg-alt:      #292e42;   /* --bg-elevated */
+    fg:          #c0caf5;   /* --fg          */
+    accent:      #7aa2f7;   /* --accent - estructura: borde y prompt */
+    select:      #bb9af7;   /* --select - seleccion de menu          */
+    urgent:      #f7768e;   /* --urgent - icono de apagado           */
 
     background-color: @bg;
     text-color:       @fg;

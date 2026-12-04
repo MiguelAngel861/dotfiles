@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Tokyo Night (Night) — Window Manager & Desktop Environment Palette
+   Source: Enkia's official Tokyo Night JSON (sorted for i3, polybar, rofi,
+   dunst, picom, kitty, and other X11/Wayland WM tools)
+   ========================================================================== */
+
+:root {
+  /* ── 1. Surfaces & Layers (darkest → lightest) ────────────────────────── */
+  --bg-void:       #101014; /* picom shadow, outer frames, text on bright accents */
+  --bg-input:      #14141b; /* rofi input field, search bars */
+  --bg-bar:        #16161e; /* polybar background, menus, terminal chrome */
+  --bg:            #1a1b26; /* main window, rofi, dunst, kitty background */
+  --bg-hover:      #1e202e; /* hover rows, subtle list highlight */
+  --bg-active:     #202330; /* focused-inactive window (i3), active bar item */
+  --bg-elevated:   #292e42; /* rofi buttons/cards, unfocused borders (i3) */
+  --border:        #363b54; /* separators, empty progress bars (polybar, dunst) */
+  --border-strong: #3b3e52; /* secondary buttons, inactive tray/bar icons */
+
+  /* ── 2. Text & Icons (brightest → dimmest) ────────────────────────────── */
+  --fg:            #c0caf5; /* primary text, active labels, cursor */
+  --fg-bright:     #acb0d0; /* badges, emphasized secondary text */
+  --fg-alt:        #a9b1d6; /* secondary text, unfocused titles, dunst low */
+  --fg-muted:      #787c99; /* inactive workspaces, subtle status labels */
+  --fg-disabled:   #545c7e; /* disabled entries, input placeholders */
+  --fg-dim:        #515670; /* dim metadata, lowest-contrast icons */
+
+  /* ── 3. WM Semantic Accents ───────────────────────────────────────────── */
+  --accent:        #7aa2f7; /* focus border (i3), active ws (polybar), bar fill (dunst) */
+  --accent-deep:   #3d59a1; /* solid buttons, active underlines, deep progress */
+  --accent-soft:   #6183bb; /* subtle accent, medium signal (Wi-Fi) */
+  --select:        #bb9af7; /* selected item (rofi), i3 modes (resize) */
+  --select-dim:    #9d7cd8; /* secondary selection tint */
+  --highlight:     #7dcfff; /* active handle/marker (volume indicator, charging) */
+  --info:          #0db9d7; /* informational notifications & high-level state */
+
+  /* ── 4. Status & Alerts ───────────────────────────────────────────────── */
+  --ok:            #73daca; /* connected, battery full, active mic/audio */
+  --ok-alt:        #9ece6a; /* secondary positive state */
+  --warn:          #e0af68; /* low battery, caution notifications */
+  --warn-alt:      #ff9e64; /* elevated warning */
+  --urgent:        #f7768e; /* urgent ws (i3), mute, poweroff (rofi), dunst critical border */
+  --critical:      #db4b4b; /* hard error / critical alert */
+  --critical-bg:   #85353e; /* critical fill tint (optional alert bg) */
+  --critical-bdr:  #963c47; /* critical secondary border */
+
+  /* ── 5. Terminal ANSI (kitty / terminal emulators) ────────────────────── */
+  --ansi-black:    #363b54;
+  --ansi-red:      #f7768e;
+  --ansi-green:    #73daca;
+  --ansi-yellow:   #e0af68;
+  --ansi-blue:     #7aa2f7;
+  --ansi-magenta:  #bb9af7;
+  --ansi-cyan:     #7dcfff;
+  --ansi-white:    #787c99;
+  --ansi-br-white: #acb0d0;
+}
+
+/* ==========================================================================
+   Quick WM Role Map
+   - i3:      focused=--accent, unfocused=--bg-elevated, urgent=--urgent, bg=--bg
+   - polybar: bg=--bg-bar/--bg, active=--accent, mode=--select, muted=--urgent, sep=--border
+   - rofi:    bg=--bg, input=--bg-input, card=--bg-elevated, border=--accent, selected=--select
+   - dunst:   low=(--bg/--fg-alt/--bg-elevated/--accent), normal=(--bg/--fg/--accent),
+              critical=(--bg-bar/--fg/--urgent)
+   - picom:   shadow-color=--bg-void
+   - kitty:   bg=--bg, fg=--fg, ansi=--ansi-*
+   ========================================================================== */

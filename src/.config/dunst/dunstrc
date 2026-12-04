@@ -31,7 +31,7 @@
 
     ### Separador entre notificaciones ###
     separator_height  = 1
-    separator_color   = "#414B50"   # bg3
+    separator_color   = "#363b54"   # --border
 
     ### Espaciado ###
     padding            = 12
@@ -40,7 +40,7 @@
 
     ### Marco ###
     frame_width = 2
-    frame_color = "#2E383C"         # bg1 — discreto por defecto
+    frame_color = "#292e42"         # --bg-elevated — discreto por defecto
     gap_size    = 4
 
     ### Texto ###
@@ -92,29 +92,29 @@
     pause_on_mouse_over= false
 
 # ============================================================
-#   URGENCIAS — Everforest Hard
+#   URGENCIAS — Tokyo Night (Night)
 # ============================================================
 
 [urgency_low]
-    background  = "#272E33"   # bg0
-    foreground  = "#7A8478"   # grey0
-    frame_color = "#2E383C"   # bg1
-    highlight   = "#7A8478"   # grey0 — discreta
+    background  = "#1a1b26"   # Background
+    foreground  = "#a9b1d6"   # Terminal White — texto secundario
+    frame_color = "#292e42"   # Line Highlight
+    highlight   = "#7aa2f7"   # Terminal Blue — barra de volumen/brillo
     timeout     = 5
     default_icon = dialog-information
 
 [urgency_normal]
-    background  = "#272E33"   # bg0
-    foreground  = "#D3C6AA"   # fg
-    frame_color = "#83C092"   # aqua
-    highlight   = "#83C092"   # aqua — acento principal
+    background  = "#1a1b26"   # Background
+    foreground  = "#c0caf5"   # Foreground
+    frame_color = "#7aa2f7"   # Terminal Blue — acento estructural
+    highlight   = "#7aa2f7"   # Terminal Blue — acento principal
     timeout     = 8
     default_icon = dialog-information
 
 [urgency_critical]
-    background  = "#493B40"   # bg_red
-    foreground  = "#D3C6AA"   # fg
-    frame_color = "#E67E80"   # red
-    highlight   = "#E67E80"   # red — alerta
+    background  = "#16161e"   # --bg-bar — superficie fría
+    foreground  = "#c0caf5"   # --fg
+    frame_color = "#f7768e"   # --urgent
+    highlight   = "#f7768e"   # --urgent
     timeout     = 0
     default_icon = dialog-warning
