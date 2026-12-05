@@ -46,10 +46,10 @@ tiling_drag modifier titlebar
 floating_modifier $mod
 
 # Windows Configuration
-for_window [class="^.*"] border pixel 3
+for_window [class="^.*"] border pixel 2
 
-gaps inner 12
-gaps outer 8
+gaps inner 6
+gaps outer 2
 
 # Centrar ventanas cuando pasan a modo floating
 
