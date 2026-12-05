@@ -43,7 +43,28 @@ echo "dunstify \$*" >> "$LOG"
 EOF
 cat > "$TMP/bin/pactl" <<EOF
 #!/usr/bin/env bash
-exec cat "$PIPE"
+case "\$1" in
+  subscribe) exec cat "$PIPE" ;;
+  get-sink-volume)
+    echo "pactl \$*" >> "$LOG"
+    [[ -n "\${MOCK_DELAY:-}" ]] && sleep "\$MOCK_DELAY"
+    cur=\$(< "$TMP/vol_pct")
+    echo "Volume: front-left: 32768 /  \${cur}% / -10.00 dB"
+    ;;
+  set-sink-volume)
+    echo "pactl \$*" >> "$LOG"
+    cur=\$(< "$TMP/vol_pct")
+    case "\$3" in
+      +*%) v="\${3#+}"; cur=\$((cur + \${v%\%})) ;;
+      -*%) v="\${3#-}"; cur=\$((cur - \${v%\%})); (( cur < 0 )) && cur=0 ;;
+      *%)  cur="\${3%\%}" ;;
+    esac
+    echo "\$cur" > "$TMP/vol_pct"
+    ;;
+  *)
+    echo "pactl \$*" >> "$LOG"
+    ;;
+esac
 EOF
 cat > "$TMP/bin/xrandr" <<EOF
 #!/usr/bin/env bash
@@ -107,16 +128,17 @@ sleep 0.1
 assert_grep "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 assert_grep "dunstify .*Muteado"
 
-# 4. volume-control.sh (arg inválido, autocorrección de mute y ráfaga coalescida)
+# 4. volume-control.sh (arg inválido, tope 100% y ráfaga coalescida con pactl)
 ! "$SCRIPTS/volume-control.sh" bad 2>/dev/null
 
-echo "Volume: 0.50 [MUTED]" > "$VOL_FILE"; : > "$LOG"
-MOCK_MUTED_TAG=" [MUTED]" "$SCRIPTS/volume-control.sh" up
+echo "100" > "$TMP/vol_pct"; : > "$LOG"
+"$SCRIPTS/volume-control.sh" up
 sleep 0.15
-assert_grep "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0"
-assert_grep "dunstify .*int:value:52 .*52%"
+assert_grep "pactl set-sink-volume @DEFAULT_SINK@ +2%"
+assert_grep "pactl set-sink-volume @DEFAULT_SINK@ 100%"
+assert_grep "dunstify .*int:value:100 .*100%"
 
-echo "Volume: 0.50" > "$VOL_FILE"; : > "$LOG"
+echo "50" > "$TMP/vol_pct"; : > "$LOG"
 for _ in $(seq 1 10); do MOCK_DELAY=0.04 "$SCRIPTS/volume-control.sh" up; done
 sleep 0.3
 notif_count=$(grep -c "^dunstify " "$LOG")
@@ -132,14 +154,17 @@ sleep 0.1
 [ "$(grep -c "^brightnessctl " "$LOG")" -eq 1 ] || { echo "FAIL: >1 brightnessctl"; exit 1; }
 assert_grep "dunstify .*int:value:55 .*55%"
 
-# 6. sync-audio-leds.sh (instancia única, filtrado de eventos)
+# 6. sync-audio-leds.sh (reemplazo de instancia previa, filtrado de eventos)
 echo "Volume: 0.50 [MUTED]" > "$VOL_FILE"
 echo "Volume: 1.00 [MUTED]" > "$SRC_FILE"
 exec 3<>"$PIPE"
 "$SCRIPTS/sync-audio-leds.sh" &
-LED_PID=$!
+OLD_PID=$!
 sleep 0.15
-"$SCRIPTS/sync-audio-leds.sh"  # 2ª instancia sale por flock
+"$SCRIPTS/sync-audio-leds.sh" &
+LED_PID=$!
+sleep 0.2
+! kill -0 "$OLD_PID" 2>/dev/null || { echo "FAIL: no reemplazó la instancia previa"; exit 1; }
 : > "$LOG"
 printf "Event 'change' on sink-input #7\nEvent 'change' on client #9\n" >&3
 sleep 0.1
@@ -149,7 +174,7 @@ sleep 0.1
 assert_grep "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
 assert_not_grep "@DEFAULT_AUDIO_SINK@"
 kill "$LED_PID" 2>/dev/null || true
-wait "$LED_PID" 2>/dev/null || true
+wait "$LED_PID" "$OLD_PID" 2>/dev/null || true
 exec 3>&-
 
 # 7. polybar/launch.sh (sin barra duplicada en solo HDMI-1 ni falso positivo eDP-2)
