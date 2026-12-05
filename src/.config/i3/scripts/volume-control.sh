@@ -4,8 +4,9 @@
 #   volume-control.sh — Tokyo Night (Night)
 # ============================================================
 
-SINK="@DEFAULT_AUDIO_SINK@"
+SINK="@DEFAULT_SINK@"
 STEP=2
+MAX=100
 NOTIF_ID=9998
 LED="platform::mute"
 RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
@@ -14,8 +15,8 @@ STAMP="$RUN_DIR/volume-control-${UID}.stamp"
 direction="$1"
 
 case "$direction" in
-    up)   delta="${STEP}%+" ;;
-    down) delta="${STEP}%-" ;;
+    up)   delta="+${STEP}%" ;;
+    down) delta="-${STEP}%" ;;
     *)
         echo "Uso: $0 {up|down}" >&2
         exit 1
@@ -23,14 +24,15 @@ case "$direction" in
 esac
 
 # ── Desmutear solo si el LED indica mute (0 forks si ya está activo) ─
+# shortcut: depende de sync-audio-leds.sh para reflejar mutes externos en el LED
 if [[ -r "/sys/class/leds/$LED/brightness" && $(< "/sys/class/leds/$LED/brightness") == 1 ]]; then
-    wpctl set-mute "$SINK" 0 &
+    pactl set-sink-mute "$SINK" 0 &
 fi
 
-# ── Aplicar volumen en 1 paso con tope al 100% ────────────
-wpctl set-volume -l 1.0 "$SINK" "$delta"
+# ── Aplicar volumen en 1 paso ─────────────────────────────
+pactl set-sink-volume "$SINK" "$delta"
 
-# ── Notificación coalescida en background (sin perder el último valor) ─
+# ── Notificación coalescida + tope 100% en background ─────
 printf '%s-%s\n' "$$" "${EPOCHREALTIME:-$RANDOM}" > "$STAMP"
 (
     exec 9>"$LOCK"
@@ -38,17 +40,17 @@ printf '%s-%s\n' "$$" "${EPOCHREALTIME:-$RANDOM}" > "$STAMP"
 
     while :; do
         seen=$(< "$STAMP")
-        vol_info=$(wpctl get-volume "$SINK" 9>&-)
+        vol_info=$(pactl get-sink-volume "$SINK" 9>&-)
 
-        # Respaldo si sync-audio-leds aún no actualizó el LED
-        if [[ $vol_info == *MUTED* ]]; then
-            wpctl set-mute "$SINK" 0 9>&- &
-        fi
-
-        if [[ $vol_info =~ ([0-9]+)\.([0-9]{2}) ]]; then
-            current=$(( 10#${BASH_REMATCH[1]} * 100 + 10#${BASH_REMATCH[2]} ))
+        if [[ $vol_info =~ ([0-9]+)% ]]; then
+            current="${BASH_REMATCH[1]}"
         else
             current=0
+        fi
+
+        if [ "$current" -gt "$MAX" ]; then
+            pactl set-sink-volume "$SINK" "${MAX}%" 9>&-
+            current="$MAX"
         fi
 
         if   [ "$current" -eq 0 ];  then icon="󰝟"
