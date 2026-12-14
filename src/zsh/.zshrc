@@ -52,7 +52,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 
 plugins=(git zsh-autosuggestions)
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -68,30 +68,24 @@ source $ZSH/oh-my-zsh.sh
 # - $ZSH_CUSTOM/aliases.zsh
 # - $ZSH_CUSTOM/macos.zsh
 
+typeset -U path PATH
+
+[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
 # pnpm
-export PNPM_HOME="/home/damian/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"
 
 # spicetify
-export PATH=$PATH:/home/damian/.spicetify
+export PATH="$PATH:$HOME/.spicetify"
 
-# Created by `pipx` on 2026-04-18 05:26:38
-export PATH="$PATH:/home/damian/.local/bin"
-
-# Added by Antigravity CLI installer
-export PATH="/home/damian/.local/bin:$PATH"
-
-
+# user local binaries (pipx, Antigravity CLI, etc.)
+export PATH="$HOME/.local/bin:$PATH"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-eval "$(zoxide init zsh --cmd cd)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
 
 # ----- Aliases -----
-alias ls='eza -l --icons --header'
-
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+(( $+commands[eza] )) && alias ls='eza -l --icons --header'

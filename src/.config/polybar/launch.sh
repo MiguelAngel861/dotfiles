@@ -5,7 +5,11 @@
 
 # Terminar instancias anteriores
 pkill -u "$UID" -x polybar 2>/dev/null || true
-while pgrep -u "$UID" -x polybar >/dev/null; do sleep 0.2; done
+for _ in $(seq 1 25); do
+    pgrep -u "$UID" -x polybar >/dev/null || break
+    sleep 0.2
+done
+pgrep -u "$UID" -x polybar >/dev/null && pkill -9 -u "$UID" -x polybar 2>/dev/null || true
 
 PRIMARY="eDP-1"          # Monitor de tu ThinkPad E560 (casi siempre este)
 SECONDARY="DP-2"         # Cambia si tu HDMI se llama HDMI-1 o HDMI-2
@@ -42,7 +46,7 @@ if [[ "$SECONDARY" != "$MAIN_MON" ]] && has_monitor "$SECONDARY"; then
     SEC_MON="$SECONDARY"
 else
     for m in "${CONNECTED[@]}"; do
-        if [[ "$m" == HDMI* && "$m" != "$MAIN_MON" ]]; then
+        if [[ "$m" != "$MAIN_MON" ]]; then
             SEC_MON="$m"
             break
         fi

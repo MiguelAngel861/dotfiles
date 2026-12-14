@@ -32,7 +32,7 @@ window {
     fullscreen:   false;
     padding:      0px;
     margin:       0px;
-    width:        1460px;
+    width:        75%;
     x-offset:     0px;
     y-offset:     0px;
     border:       2px solid;

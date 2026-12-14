@@ -51,7 +51,13 @@ while :; do
     sync_all
     exec 8< <(LC_ALL=C exec pactl subscribe 9>&-)
     SUB_PID=$!
-    while read -r -u 8 line; do
+    while :; do
+        if ! read -r -t 10 -u 8 line; then
+            rc=$?
+            [[ -n "${I3SOCK:-}" && ! -S "$I3SOCK" ]] && exit 0
+            (( rc > 128 )) && continue
+            break
+        fi
         [[ -n "${I3SOCK:-}" && ! -S "$I3SOCK" ]] && exit 0
         case "$line" in
             *" on sink #"*)   sync_led @DEFAULT_AUDIO_SINK@   platform::mute ;;

@@ -13,13 +13,13 @@ Aqui se encuentran almacenados mis archivos de configuracion de Linux
 
 <div align="center">
   <img src="assets/listen-music.png" alt="Windhawk" width="49%"/>
-  <img src="assets/nvim.png" alt="" width="49%"/>
+  <img src="assets/bonsai.png" alt="Bonsai" width="49%"/>
 </div>
 
 
 ## Instalación
 
-Los dotfiles se administran con [GNU Stow](https://www.gnu.org/software/stow/). Cada carpeta dentro de `src/` es un paquete independiente: `.config` (agrupa `i3`, `kitty`, `picom`, `polybar` y `rofi` bajo `$HOME/.config/`) y `zsh`.
+Los dotfiles se administran con [GNU Stow](https://www.gnu.org/software/stow/). Cada carpeta dentro de `src/` es un paquete independiente: `.config` (agrupa `dunst`, `flameshot`, `i3`, `kitty`, `picom`, `polybar`, `rofi` y `zed` bajo `$HOME/.config/`) y `zsh`.
 
 ### Requisitos
 - git
@@ -32,7 +32,7 @@ sudo apt install stow  # Debian / Ubuntu
 
 ### Uso
 ```bash
-git clone https://github.com/damian/dotfiles.git
+git clone https://github.com/MiguelAngel861/dotfiles.git
 cd dotfiles
 ./install.sh              # crea los symlinks en $HOME
 ./install.sh --remove     # elimina los symlinks

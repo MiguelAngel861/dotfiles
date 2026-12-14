@@ -24,8 +24,13 @@ case "\$1" in
     ;;
   set-volume)
     cur=\$(awk '{print int(\$2*100+0.5)}' "$VOL_FILE")
-    [[ "\$*" == *%+ ]] && cur=\$((cur + 2)) && (( cur > 100 )) && cur=100
-    [[ "\$*" == *%- ]] && cur=\$((cur - 2)) && (( cur < 0 )) && cur=0
+    if [[ "\$*" =~ ([0-9]+)%\+ ]]; then
+      cur=\$((cur + BASH_REMATCH[1]))
+      (( cur > 100 )) && cur=100
+    elif [[ "\$*" =~ ([0-9]+)%- ]]; then
+      cur=\$((cur - BASH_REMATCH[1]))
+      (( cur < 0 )) && cur=0
+    fi
     printf 'Volume: %d.%02d%s\n' \$((cur/100)) \$((cur%100)) "\${MOCK_MUTED_TAG:-}" > "$VOL_FILE"
     ;;
 esac
@@ -45,22 +50,6 @@ cat > "$TMP/bin/pactl" <<EOF
 #!/usr/bin/env bash
 case "\$1" in
   subscribe) exec cat "$PIPE" ;;
-  get-sink-volume)
-    echo "pactl \$*" >> "$LOG"
-    [[ -n "\${MOCK_DELAY:-}" ]] && sleep "\$MOCK_DELAY"
-    cur=\$(< "$TMP/vol_pct")
-    echo "Volume: front-left: 32768 /  \${cur}% / -10.00 dB"
-    ;;
-  set-sink-volume)
-    echo "pactl \$*" >> "$LOG"
-    cur=\$(< "$TMP/vol_pct")
-    case "\$3" in
-      +*%) v="\${3#+}"; cur=\$((cur + \${v%\%})) ;;
-      -*%) v="\${3#-}"; cur=\$((cur - \${v%\%})); (( cur < 0 )) && cur=0 ;;
-      *%)  cur="\${3%\%}" ;;
-    esac
-    echo "\$cur" > "$TMP/vol_pct"
-    ;;
   *)
     echo "pactl \$*" >> "$LOG"
     ;;
@@ -100,8 +89,8 @@ chmod +x "$TMP/bin/"*
 export PATH="$TMP/bin:$PATH"
 export XDG_RUNTIME_DIR="$TMP/run"
 
-assert_grep() { grep -q "$1" "$LOG" || { echo "FAIL: esperado '$1' en:"; cat "$LOG"; exit 1; }; }
-assert_not_grep() { ! grep -q "$1" "$LOG" || { echo "FAIL: no esperaba '$1' en:"; cat "$LOG"; exit 1; }; }
+assert_grep() { grep -q -- "$1" "$LOG" || { echo "FAIL: esperado '$1' en:"; cat "$LOG"; exit 1; }; }
+assert_not_grep() { ! grep -q -- "$1" "$LOG" || { echo "FAIL: no esperaba '$1' en:"; cat "$LOG"; exit 1; }; }
 
 # 1. Sintaxis de todos los scripts
 bash -n "$REPO_DIR/install.sh" \
@@ -128,23 +117,34 @@ sleep 0.1
 assert_grep "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 assert_grep "dunstify .*Muteado"
 
-# 4. volume-control.sh (arg inválido, tope 100% y ráfaga coalescida con pactl)
+# 4. volume-control.sh + volume-daemon.sh (arg inválido, tope 100%, ráfaga coalescida, fallback)
 ! "$SCRIPTS/volume-control.sh" bad 2>/dev/null
 
-echo "100" > "$TMP/vol_pct"; : > "$LOG"
+# Fallback sin daemon
+echo "Volume: 0.50" > "$VOL_FILE"; : > "$LOG"
+"$SCRIPTS/volume-control.sh" up
+assert_grep "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+"
+
+# Con daemon activo: tope 100% y ráfaga coalescida
+I3SOCK="" "$SCRIPTS/volume-daemon.sh" &
+VDPID=$!
+sleep 0.1
+
+echo "Volume: 1.00" > "$VOL_FILE"; : > "$LOG"
 "$SCRIPTS/volume-control.sh" up
 sleep 0.15
-assert_grep "pactl set-sink-volume @DEFAULT_SINK@ +2%"
-assert_grep "pactl set-sink-volume @DEFAULT_SINK@ 100%"
+assert_grep "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+"
 assert_grep "dunstify .*int:value:100 .*100%"
 
-echo "50" > "$TMP/vol_pct"; : > "$LOG"
-for _ in $(seq 1 10); do MOCK_DELAY=0.04 "$SCRIPTS/volume-control.sh" up; done
-sleep 0.3
+echo "Volume: 0.50" > "$VOL_FILE"; : > "$LOG"
+for _ in $(seq 1 10); do "$SCRIPTS/volume-control.sh" up; done
+sleep 0.35
 notif_count=$(grep -c "^dunstify " "$LOG")
 last_notif=$(grep "^dunstify " "$LOG" | tail -n1)
 (( notif_count < 10 )) || { echo "FAIL: ráfaga sin coalescer ($notif_count)"; exit 1; }
 [[ "$last_notif" == *"int:value:70"*"70%"* ]] || { echo "FAIL: último valor '$last_notif'"; exit 1; }
+kill "$VDPID" 2>/dev/null || true
+wait "$VDPID" 2>/dev/null || true
 
 # 5. brightness-control.sh (1 solo brightnessctl y porcentaje correcto)
 ! "$SCRIPTS/brightness-control.sh" bad 2>/dev/null
@@ -188,15 +188,24 @@ MOCK_XRANDR="eDP-2 connected 1920x1080+0+0\n" "$REPO_DIR/src/.config/polybar/lau
 sleep 0.05
 [ "$(wc -l < "$LOG")" -eq 1 ] || { echo "FAIL: launch.sh confundió eDP-2 con DP-2"; cat "$LOG"; exit 1; }
 
+: > "$LOG"
+MOCK_XRANDR="eDP-1 connected 1920x1080+0+0\nDP-1 connected 2560x1440+1920+0\n" "$REPO_DIR/src/.config/polybar/launch.sh" >/dev/null
+sleep 0.05
+assert_grep "polybar MONITOR=eDP-1 --reload main"
+assert_grep "polybar MONITOR=DP-1 --reload secondary"
+
 # 8. powermenu.sh (bloquea con dimblur y sin -mesg en rofi_cmd)
 : > "$LOG"
 MOCK_ROFI="" "$REPO_DIR/src/.config/rofi/scripts/powermenu.sh"
 assert_grep "betterlockscreen -l dimblur"
-assert_not_grep -- "-mesg Uptime:"
+assert_not_grep "-mesg Uptime:"
 
-# 9. install.sh (--help lista .config y -t sin argumento falla con exit != 0)
+# 9. install.sh (--help lista .config, -t sin argumento falla, --remove sin TARGET no falla, TARGET relativo no ensucia src/)
 [[ "$("$REPO_DIR/install.sh" --help)" == *".config"* ]]
 ! "$REPO_DIR/install.sh" -t >/dev/null 2>&1
+TARGET="$TMP/no-existe" "$REPO_DIR/install.sh" --remove >/dev/null
+(cd "$TMP" && "$REPO_DIR/install.sh" -t ./rel-target >/dev/null && "$REPO_DIR/install.sh" --remove -t ./rel-target >/dev/null)
+[[ ! -e "$REPO_DIR/src/rel-target" ]] || { echo "FAIL: install.sh creó directorio dentro de src/"; exit 1; }
 
 # 10. resize-window.py (IPC stdlib, centrado multi-monitor y wmctrl)
 cat > "$TMP/bin/wmctrl" <<EOF

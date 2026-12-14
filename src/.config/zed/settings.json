@@ -1,0 +1,125 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "git": {
+    "date_format": "locale"
+  },
+  "debugger": {
+    "button": false
+  },
+  "search": {
+    "button": false
+  },
+  "edit_predictions": {
+    "button": false
+  },
+  "diagnostics": {
+    "button": true
+  },
+  "terminal": {
+    "font_weight": 450.0,
+    "button": true
+  },
+  "cursor_shape": "bar",
+  "buffer_line_height": "comfortable",
+  "text_rendering_mode": "subpixel",
+  "use_system_prompts": false,
+  "suggest_extensions": false,
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+    "anthropic_retention": true
+  },
+  "accessible_mode": false,
+  "cursor_animation": {
+    "enabled": true
+  },
+  "tabs": {
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true
+  },
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show": true
+  },
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "show_onboarding_banner": false,
+    "show_project_items": false,
+    "show_worktree_name": true,
+    "show_branch_name": true,
+    "button_layout": "platform_default",
+    "show_menus": false,
+    "show_user_picture": false,
+    "show_user_menu": false,
+    "show_sign_in": false,
+    "show_branch_status_icon": true
+  },
+  "status_bar": {
+    "show_active_file": false,
+    "pending_keystrokes_indicator": true,
+    "line_endings_button": false,
+    "cursor_position_button": false,
+    "active_language_button": true
+  },
+  "bottom_dock_layout": "left_aligned",
+  "proxy": "",
+  "disable_ai": true,
+  "project_panel": {
+    "hide_hidden": false,
+    "hide_gitignore": true,
+    "hide_root": true,
+    "button": true,
+    "dock": "right"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "ui_font_family": "MesloLGS Nerd Font",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 500
+    }
+  },
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 10.0,
+  "ui_font_weight": 450.0,
+  "buffer_font_weight": 450.0,
+  "base_keymap": "VSCode",
+  "agent_servers": {
+    "github-copilot-cli": {
+      "favorite_config_option_values": {
+        "model": [
+          "gpt-5.3-codex"
+        ]
+      },
+      "type": "registry"
+    }
+  },
+  "icon_theme": "Zed (Default)",
+  "ui_font_size": 11.0,
+  "theme": {
+    "mode": "dark",
+    "light": "Tokyo Night Light",
+    "dark": "Tokyo Night"
+  },
+}

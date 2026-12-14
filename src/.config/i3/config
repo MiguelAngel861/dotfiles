@@ -16,18 +16,19 @@ set $resize_mark __resize_target
 
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id dunst
-exec --no-startup-id xss-lock -n --transfer-sleep-lock -- betterlockscreen -l dimblur
+exec --no-startup-id xss-lock --transfer-sleep-lock -- betterlockscreen -l dimblur
 exec --no-startup-id xsettingsd
-exec_always --no-startup-id autotiling
+exec_always --no-startup-id "pkill -u $(id -u) -x autotiling 2>/dev/null || true; autotiling"
 exec --no-startup-id numlockx on
 exec_always --no-startup-id ~/.config/i3/scripts/sync-audio-leds.sh
+exec_always --no-startup-id ~/.config/i3/scripts/volume-daemon.sh
 
 # --- Startup apps
 
-exec_always --no-startup-id pkill picom; sleep 0.2; picom --no-use-damage
+exec_always --no-startup-id "u=$(id -u); pkill -u $u -x picom 2>/dev/null || true; i=0; while pgrep -u $u -x picom >/dev/null && [ $i -lt 25 ]; do sleep 0.1; i=$((i+1)); done; pkill -9 -u $u -x picom 2>/dev/null || true; picom -b"
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec --no-startup-id sh ~/.fehbg
-exec --no-startup-id flameshot &
+exec --no-startup-id flameshot
 
 # Workspaces names
 set $ws1 "1"
@@ -177,10 +178,10 @@ bindsym $mod+a focus parent
 # bindsym $mod+d focus child
 
 # --- Programs
-bindsym $alt+o exec md.obsidian.Obsidian
+bindsym $alt+o exec ~/Applications/obsidian.appimage
 bindsym $alt+c exec code
 bindsym $alt+Return exec kitty
-bindsym $alt+z exec ~/Applications/zen_browser_9b6138ca151113d136174566dc4def02.appimage
+bindsym $alt+z exec --no-startup-id sh -c 'exec ~/Applications/zen_browser*.appimage'
 bindsym $alt+e exec nemo
 bindsym $alt+s exec spotify
 

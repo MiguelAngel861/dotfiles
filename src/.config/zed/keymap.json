@@ -1,0 +1,83 @@
+// Zed keymap — paridad 1:1 con VS Code (Linux)
+// Complementa "base_keymap": "VSCode" en settings.json cubriendo las diferencias
+// entre el keymap base de Zed en Linux y los atajos nativos de VS Code.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Cambiar entre grupos/paneles de editor (Ctrl+1..9 en VS Code)
+      "ctrl-1": ["workspace::ActivatePane", 0],
+      "ctrl-2": ["workspace::ActivatePane", 1],
+      "ctrl-3": ["workspace::ActivatePane", 2],
+      "ctrl-4": ["workspace::ActivatePane", 3],
+      "ctrl-5": ["workspace::ActivatePane", 4],
+      "ctrl-6": ["workspace::ActivatePane", 5],
+      "ctrl-7": ["workspace::ActivatePane", 6],
+      "ctrl-8": ["workspace::ActivatePane", 7],
+      "ctrl-9": ["workspace::ActivatePane", 8],
+
+      // Guardar todo / guardar sin formatear (VS Code)
+      "ctrl-k s": "workspace::SaveAll",
+      "ctrl-k ctrl-shift-s": "workspace::SaveWithoutFormat",
+
+      // Modo Zen / ocultar todos los paneles (Ctrl+K Z en VS Code)
+      "ctrl-k z": "workspace::ToggleAllDocks",
+
+      // Alternar barra lateral: Ctrl+B abre/cierra el dock derecho (project_panel)
+      "ctrl-b": "workspace::ToggleRightDock",
+      "ctrl-alt-b": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      // Ajuste de línea (Alt+Z en VS Code)
+      "alt-z": "editor::ToggleSoftWrap",
+
+      // Anular el binding por defecto de Zed (ToggleSoftWrap) para mantener Ctrl+K Z como Zen Mode
+      "ctrl-k z": "workspace::ToggleAllDocks"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      // Multicursor (VS Code Linux)
+      "ctrl-alt-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }],
+      "ctrl-alt-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }],
+      "shift-alt-i": "editor::SplitSelectionIntoLines",
+
+      // Comentarios (VS Code Linux)
+      "ctrl-shift-a": "editor::ToggleBlockComments",
+      "ctrl-k ctrl-u": [
+        "editor::ToggleComments",
+        { "advance_downwards": false, "comment_empty_lines": true }
+      ],
+
+      // Navegación LSP y referencias (VS Code 1:1)
+      "shift-f12": "editor::FindAllReferences",
+      "ctrl-f12": "editor::GoToImplementation",
+      "ctrl-k f12": "editor::GoToDefinitionSplit",
+      "ctrl-shift-space": "editor::ShowSignatureHelp",
+      "ctrl-k ctrl-f": "editor::FormatSelections",
+
+      // Copiar ruta del archivo activo (Ctrl+K P / Ctrl+K Ctrl+P en VS Code)
+      "ctrl-k ctrl-p": "editor::CopyPath"
+    }
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      // Navegar atrás / adelante en historial (Ctrl+Shift+- y Alt+Left/Right en VS Code)
+      "ctrl-_": "pane::GoForward",
+      "alt-left": "pane::GoBack",
+      "alt-right": "pane::GoForward"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      // Alternar terminal también estando enfocado dentro de ella
+      "ctrl-`": "terminal_panel::Toggle"
+    }
+  }
+]

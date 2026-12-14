@@ -36,6 +36,17 @@ if ! command -v stow >/dev/null 2>&1; then
   exit 1
 fi
 
+if [[ "$ACTION" == "stow" ]]; then
+  mkdir -p "$TARGET"
+  TARGET="$(cd "$TARGET" && pwd)"
+else
+  if [[ ! -d "$TARGET" ]]; then
+    echo "Nada que desvincular: $TARGET no existe."
+    exit 0
+  fi
+  TARGET="$(cd "$TARGET" && pwd)"
+fi
+
 cd "$STOW_DIR"
 
 # dotglob permite que carpetas ocultas (p.ej. .config) entren como paquetes.
@@ -47,13 +58,15 @@ for pkg in */; do
   if [[ "$pkg" == ".config" ]]; then
     # Stowea el contenido de src/.config dentro de $TARGET/.config/
     # para que los symlinks queden en ~/.config/<app> y no en ~/
-    mkdir -p "$TARGET/.config"
     if [[ "$ACTION" == "stow" ]]; then
+      mkdir -p "$TARGET/.config"
       echo ">> Stoweando .config -> $TARGET/.config..."
       stow --restow --dir="$STOW_DIR" --target="$TARGET/.config" ".config"
     else
       echo ">> Desvinculando .config de $TARGET/.config..."
-      stow --delete --dir="$STOW_DIR" --target="$TARGET/.config" ".config"
+      if [[ -d "$TARGET/.config" ]]; then
+        stow --delete --dir="$STOW_DIR" --target="$TARGET/.config" ".config"
+      fi
     fi
   else
     if [[ "$ACTION" == "stow" ]]; then
